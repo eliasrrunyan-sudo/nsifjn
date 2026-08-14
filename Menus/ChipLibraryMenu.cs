@@ -122,7 +122,10 @@ namespace DLS.Graphics
 		{
 			Color textCol = ColHelper.MakeCol("#3CD168");
 			Color bgCol = ColHelper.MakeCol("#1D1D1D");
-			MenuHelper.DrawLeftAlignTextWithBackground(text, topLeft, new Vector2(width, 2.3f), Anchor.TopLeft, textCol, bgCol, true);
+			UI.DrawPanel(topLeft, new Vector2(width, 2.3f), bgCol, Anchor.TopLeft);
+			Bounds2D bgBounds = UI.PrevBounds;
+			UI.DrawText(text, ActiveUITheme.FontBold, ActiveUITheme.FontSizeRegular * 0.75f, bgBounds.CentreLeft + Vector2.right, Anchor.TextCentreLeft, textCol);
+			UI.OverridePreviousBounds(bgBounds);
 		}
 
 		static void DrawStarredPanel(Vector2 topLeft, Vector2 size)
@@ -464,7 +467,7 @@ namespace DLS.Graphics
 						{
 							InputFieldTheme inputTheme = MenuHelper.Theme.ChipNameInputField;
 							inputTheme.fontSize = MenuHelper.Theme.FontSizeRegular;
-							InputFieldState nameField = UI.InputField(ID_NameInput, inputTheme, topLeft, new Vector2(panelContentBounds.Width, 2.5f), string.Empty, Anchor.TopLeft, 1, ValidateCollectionNameInput, true);
+							InputFieldState nameField = UI.InputField(ID_NameInput, inputTheme, topLeft, new Vector2(panelContentBounds.Width, 2.5f), string.Empty, Anchor.TopLeft, 1, ValidateCollectionNameInput, false);
 							int button_cancelConfirm = MenuHelper.DrawButtonPair("CANCEL", renamingCollection ? "RENAME" : "CREATE", UI.PrevBounds.BottomLeft, panelContentBounds.Width, true, true, IsValidCollectionName(nameField.text));
 							if (button_cancelConfirm == 0)
 							{
